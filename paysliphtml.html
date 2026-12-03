@@ -1,0 +1,159 @@
+<html>
+<head>
+  <title>Payslip Generator</title>
+  <link rel="stylesheet" href="payslipcss.css">
+ </head>
+<body>
+<div class="container">
+    <!-- LEFT: Form -->
+    <div class="card">
+
+      <label for="Upload Logo"</label>
+      <div class="logo-box">
+        
+        <div style="flex:1">
+          <img src="" id="companyLogo" class="company-logo" alt="Logo Preview">
+		  <div><input class="logo-preview" id="logoPreview" id="logoInput" type="file" value="upload logo" accept="image/*" ></div>
+          <div class="muted" style="margin-top:6px;" id="lg">Upload logo<br>240×240px,<br>Max 1MB</div>
+        </div>
+    
+		<div class="meta" id="pvMeta">
+            <label style="color:#444444; font-size:14px;">Payslip For the Month</label>
+			<div style="margin-top:10px;">
+			<input type="month" id="payMonth">
+		</div>
+          </div>  
+		  </div>
+       <h3 style="margin-top:16px; color:#444444;">Company name *</h3>
+      <input id="companyName" type="text" placeholder="Enter company name">
+
+      <h3 style="margin-top:16px;color:#444444;">Company address *</h3>
+      <textarea id="companyAddress" rows="1" placeholder="Enter company address"></textarea>
+
+      <h3 style="margin-top:16px;color:#444444;">Employee Pay Summary *</h3>
+	  
+      <div class="col-2">
+        <div>
+          <label>Employee Name</label>
+          <input id="empName" type="text" placeholder="Eg: Meera Krishnan">
+        </div>
+        <div>
+          <label>Employee ID</label>
+          <input id="empId" type="text" placeholder="Eg: 1234">
+        </div>
+      </div>
+
+      <div class="col-2" style="margin-top:8px;">
+        <div>
+          <label>Pay Period</label>
+          <input id="payPeriod" type="text" placeholder="Eg: June 2025">
+        </div>
+        <div>
+          <label>Paid Days</label>
+          <input id="paidDays" type="number" min="0" placeholder="Eg: 22" value="22">
+        </div>
+      </div>
+
+      <div class="col-2" style="margin-top:8px;">
+	  
+        <div>
+          <label>Loss of Pay Days</label>
+          <input id="lopDays" type="number" min="0" placeholder="0" value="0">
+        </div>
+		
+        <div>
+          <label>Pay Date</label>
+          <input id="payDate" type="date">
+        </div>
+		<div class ="content" id ="empDetailss">
+      </div>
+	  </div>
+		<div style="margin-top:6px;"><button class="muted-link" onclick="addEmployeeField()">+Add Another Field</button></div>
+   
+      
+
+      <hr style="margin:14px 0; border:none; border-top:1px solid #f0f2f5;">
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <!-- Earnings -->
+        <div>
+          <h3 style="font-size:16px; margin:4px 0;color:#444444">Earnings</h3>
+          <table id="earningsTable" style="width:100%;">
+            <thead>
+              <tr><th style="text-align:left">Earnings Type</th><th style="text-align:left">Amount</th><th></th></tr>
+            </thead>
+            <tbody id="earningsTable">
+              <tr>
+                <td><input class="table-input" type="text" value="Basic" data-role="label"></td>
+                <td><input class="table-input" id="basic" type="number" min="0" placeholder="Enter Amount" data-role="amount" oninput="calculatePayslip()"></td>
+                
+              </tr>
+              <tr>
+                <td><input class="table-input" type="text" value="House Rent Allowance" data-role="label"></td>
+                <td><input class="table-input" id="hra" type="number" min="0" placeholder="Enter Amount" data-role="amount" oninput="calculatePayslip()"></td>
+                
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top:6px;"><button id="addEarning" class="muted-link" onclick="addEarning()">+ Add Earnings Row</button></div>
+          <div style="margin-top:8px;color:#444444;" class="muted">Total Earnings: <span id="totalEarningsDisplay" oninput="calculatePayslip()">₹ 0.00</span></div>
+        </div>
+
+        <!-- Deductions -->
+        <div>
+          <h3 style="font-size:16px; margin:4px 0;color:#444444">Deductions</h3>
+          <table id="deductionsTable" style="width:100%;">
+            <thead>
+              <tr><th style="text-align:left">Deduction Type</th><th style="text-align:left">Amount</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input class="table-input" type="text" value="Income Tax" data-role="label"></td>
+                <td><input class="table-input" id="tax" type="number" min="0" placeholder="Enter Amount" data-role="amount" oninput="calculatePayslip()"></td>
+              </tr>
+              <tr>
+                <td><input class="table-input" type="text" value="Provident Fund" data-role="label"></td>
+                <td><input class="table-input" id="pf" type="number" min="0" placeholder="Enter Amount" data-role="amount" oninput="calculatePayslip()"></td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top:8px;color:#444444;" class="muted ">Total Deductions: <span id="totalDeductionsDisplay" oninput="calculatePayslip()">₹ 0.00</span></div>
+        </div>
+      </div>  
+    
+
+    <!-- RIGHT: Preview -->
+	<div class="preview" id="previewArea" role="document" aria-label="Payslip preview">
+        <div class="slip-header">
+          <div style="display:flex; gap:12px; align-items:flex-start;"> 
+          </div>  
+        </div>
+			<h3 style="font-size:16px; margin:4px 0;color:#444444;">Net Payable Summary</h3>
+			
+			 <div class="totals">
+			 <table>
+			 <tr>
+            <th><div class="label">Total Earnings</div></th>
+			<td><div id="pvGross">₹ 0.00</div></td>
+			</tr>
+			<tr>
+			<th><div class="label">Total Deductions</div></th>
+			<td><div id="pvDeductions">₹ 0.00</div></td>
+           </tr>
+		   <tr>
+			<th><div class="big">Total Net Payable</div></th>
+			<td><div class="big" id="pvNet">₹ 0.00</div></td>
+			</tr>
+			
+			</table>
+        </div>
+		      <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+			<button id="printBtn" onclick="printPayslip()"  class="btn-ghost no-print" style="background:green;color:white;">Print Payslip</button>
+          <button id="resetBtn" onclick="resetPayslip()" class="btn-ghost no-print" style="background:black;color:white;">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="payslipjs.js"></script>
+</body>
+</html>  

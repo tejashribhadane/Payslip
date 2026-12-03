@@ -1,0 +1,61 @@
+:root{
+      --bg:#f6f7fb; --card:#fff; --muted:#7b8794;
+      --shadow: 0 6px 18px rgba(25,40,70,0.06);
+      font-family:Arial;
+    }
+    body{ margin:0; padding:18px; background:var(--bg); color:#10202b;}
+    .container{ max-width:1100px; margin:0 auto; display:grid; align-items:start; }
+    .card{ background:var(--card); padding:18px; border-radius:8px; box-shadow:var(--shadow); }
+   
+    label{ display:block; font-size:14px; margin:8px 0 6px; color:#444444; }
+    input[type="text"], input[type="number"], input[type="date"],input[type="month"], select, textarea{
+      width:100%; padding:9px 10px; border-radius:6px; border:1px solid #e6ecf2; box-sizing:border-box;
+      font-size:14px; background:#ffffff;
+    }
+    .small{ width:140px; }
+    .row{ display:flex; gap:12px; }
+    .row  *{ flex:1; }
+    .col-2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .btns{ display:flex; gap:8px; margin-top:12px; }
+    button{ padding:8px 12px; border-radius:8px; border:0; cursor:pointer; font-weight:600; }
+    .btn-ghost{ background:#eef6f1; color:var(--accent); border:1px solid #dff0e7; }
+    .muted{ color:var(--muted); font-size:13px; }
+
+    /* Logo control */
+	.company-logo { width: 80px; height: 80px;}
+    .logo-box{ display:flex; gap:12px; align-items:center; }
+
+    .logo-preview img{ max-width:100%; max-height:100%; display:block; }
+
+    /* Payslip preview */
+    .preview{ padding:18px; border-radius:8px; background:linear-gradient(180deg,#fff,#fbfeff); border:1px solid #eef4fb; }
+    .slip-header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .company{ font-weight:700; font-size:18px; }
+    .meta{ text-align:right; font-size:13px; color:var(--muted); }
+    table{ width:100%; border-collapse:collapse; font-size:14px; margin-top:8px; }
+    table th, table td{ padding:8px 6px; border-bottom:1px dashed #eee; text-align:left; vertical-align:top; }
+    .label{ color:#444444; font-size:14px; }
+    .totals{ display:flex; justify-content:flex-end; gap:16px; margin-top:12px; }
+    .totals .box{ min-width:220px; background:#fbfffb; padding:10px; border-radius:8px; border:1px solid #eef7ee; }
+    .big{ font-size:17px; font-weight:700; }
+
+    /* print rules - only print preview */
+    @media print{
+      body{ background:white; margin:0; }
+      .container{ grid-template-columns:1fr; }
+      .actions,#addEarning,#lg {display: none;}
+	   button { display: none; }
+      .preview{ box-shadow:none; border:none; padding:0; border-radius:0; }
+      .no-print{ display:none!important; }
+	  #logoPreview{ display:none!important;}
+    }
+
+    /* responsive */
+    @media (max-width:900px){
+      .container{ grid-template-columns:1fr; padding:12px; }
+    }
+
+    .controls-row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .table-input{ width:100%; padding:6px 8px; border-radius:6px; border:1px solid #e6ecf2;}
+    .table-actions{ display:flex; gap:6px; align-items:center; }
+    .muted-link{ color:#1976d2; cursor:pointer; font-size:13px; text-decoration:underline; background:none; border:none; padding:0; }
